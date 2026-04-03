@@ -1,0 +1,218 @@
+
+  
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    font-family: poppins;
+  }
+  
+  header {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background-color: #1D2951;
+    color: white;
+    font-size: 20px;
+    padding: 12px 0;
+    font-weight: bolder;
+  }
+  
+  header nav a {
+    color: white;
+    margin-right: 30px;
+    font-weight: bolder;
+  }
+  
+  header nav a:hover {
+    color: burlywood;
+  }
+  
+  header div.login_reg button:last-child {
+    background-color: antiquewhite;
+  }
+  
+  div.popup-con {
+    padding: 5%;
+    overflow: hidden;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  div.popup-con div.popup {
+    background-color: #f0f0f0;
+    width: 350px;
+    border-radius: 5px;
+    padding: 20px 25px 30px 25px;
+  }
+  
+  div.popup-con div.popup h2 {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+    color: #30475e;
+  }
+  
+  div.popup-con div.popup h2 button {
+    border: none;
+    background-color: transparent;
+    outline: none;
+    font-size: 18px;
+    font-weight: 550;
+    color: #797775;
+  }
+  
+  div.popup-con div.popup input {
+    width: 100%;
+    margin-bottom: 20px;
+    background-color: transparent;
+    border: none;
+    border-bottom: 2px solid #30475e;
+    padding: 5px 0;
+    font-weight: 550;
+    font-size: 17px;
+    outline: none;
+  }
+  
+  div.popup-con div.popup button.login_btn,
+  div.popup-con div.popup button.res_btn {
+    font-weight: 550;
+    font-size: 15px;
+    background-color: #30475e;
+    color: white;
+    padding: 4px 10px;
+    border: none;
+    outline: none;
+  }
+  
+.dropdown {
+    position: relative;
+    display: inline-block;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    background-color: #30475e; 
+    min-width: 200px;
+    border: 2px solid #000;
+    border-radius: 5px;
+    box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    list-style-type: none;
+    padding: 10px 0;
+}
+
+.dropdown-menu li {
+    text-align: left;
+    padding: 10px 20px;
+}
+
+.dropdown-menu li a {
+    color: white;
+    font-weight: bolder;
+    text-decoration: none;
+}
+
+.dropdown-menu li a:hover {
+    color: burlywood; 
+    text-decoration: none ;
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+
+.dropdown-toggle {
+    color: white;
+    font-weight: bolder;
+    text-decoration: none;
+    padding: 8px 16px;
+}
+
+.dropdown-toggle:hover {
+    color: burlywood;
+    cursor: pointer;
+}
+.footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px 50px;
+    background-color:#1D2951;
+    color:white;
+  }
+
+  .footer .left-content,
+  .footer .right-content {
+    flex: 1;
+  }
+
+  .footer .left-content {
+    margin-right: 20px;
+  }
+
+  .footer .left-content p,
+  .footer .right-content p {
+    margin: 0 0 15px;
+  }
+
+  .footer .left-content p b,
+  .footer .right-content p b {
+    font-size: 18px;
+  }
+
+  .footer .right-content {
+    text-align: center;
+  }
+
+  .footer .right-content p {
+    line-height: 1.8;
+  }
+  .footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px 50px;
+    background-color:#1D2951;
+    color:white;
+  }
+
+  .footer .left-content,
+  .footer .right-content {
+    flex: 1;
+  }
+
+  .footer .left-content {
+    margin-right: 20px;
+  }
+
+  .footer .left-content p,
+  .footer .right-content p {
+    margin: 0 0 15px;
+  }
+
+  .footer .left-content p b,
+  .footer .right-content p b {
+    font-size: 18px;
+  }
+
+  .footer .right-content {
+    text-align: center;
+  }
+
+  .footer .right-content p {
+    line-height: 1.8;
+  }
+

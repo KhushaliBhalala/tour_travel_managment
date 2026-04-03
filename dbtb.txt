@@ -1,0 +1,146 @@
+https://simpletoursandtravels.com/packages/
+
+https://www.getyourguide.com/-l2738/?cmp=bing&cmp=bing&ad_id=77653201339664&adgroup_id=1242448749740112&bid_match_type=bb&campaign_id=434040681&device=c&feed_item_id=&keyword=vatican%20tours&loc_interest_ms=&loc_physical_ms=158055&match_type=b&msclkid=7de684fee23f184efd76e3618292a90e&network=o&partner_id=CD951&target_id=kwd-77653449573838:aud-806416215&utm_adgroup=lc%3D2738%3Avatican%20museums%7Cfn%3Df5%7Cci%3D942%3Atour&utm_campaign=dc%3D29%3Ait%7Clc%3D2738%3Avatican%20museums%7Cct%3Dcore%7Cln%3D29%3Aen%7Ctc%3Dall&utm_keyword=vatican%20tours&utm_medium=paid_search&utm_query=simple%20tour%20travel%20website&utm_source=bing
+reset auto AUTO_INCREMENT value====truncate table table_name;
+
+
+*****reg1 table***
+
+ 
+
+
+updated table
+create table reg1(
+uid int AUTO_INCREMENT PRIMARY KEY,
+fname varchar(30) not null,
+lname varchar(30) not null,
+u1 varchar(30) not null,
+p1 varchar(30) not null,
+r1 varchar(30) not null,
+e1 varchar(40) not null,
+c1 varchar(30) not null,
+date_added datetime NOT NULL DEFAULT current_timestamp(),
+date_updated datetime DEFAULT NULL ON UPDATE current_timestamp());
+
+
+
+
+*****category table***
+
+create table cat1 (
+    cid int AUTO_INCREMENT PRIMARY KEY,
+    cname VARCHAR(100) NOT NULL UNIQUE
+);
+
+
+INSERT INTO cat1(name)
+VALUES ('ADVENTURE'),('HONEYMOON'),('FAMILY'),('SOLO');
+
+
+*****package table****
+
+s1-scope
+des-descripation
+i1-image
+l1-location
+d1-duration
+
+CREATE TABLE package (
+    pid INT AUTO_INCREMENT PRIMARY KEY,
+    cid INT, 
+    s1 ENUM('domestic', 'international'), 
+    pname VARCHAR(100) NOT NULL, 
+    l1 VARCHAR(255),
+    d1 VARCHAR(50), 
+    des varchar(1200), 
+    price DECIMAL(10, 2),
+    i1 VARCHAR(255),
+    date_created TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (id) REFERENCES cat1(id) 
+);
+
+
+ALTER TABLE package 
+MODIFY cid INT NOT NULL,
+MODIFY pname VARCHAR(100) NOT NULL UNIQUE,
+MODIFY l1 VARCHAR(255) NOT NULL,
+MODIFY d1 VARCHAR(50) NOT NULL,
+MODIFY des VARCHAR(1200) NOT NULL,
+MODIFY price DECIMAL(10, 2) NOT NULL,
+MODIFY i1 varchar(255) NOT null;
+
+
+CREATE TABLE bookings (
+    booking_id INT AUTO_INCREMENT PRIMARY KEY, 
+    uid INT NOT NULL, 
+    pid INT NOT NULL,
+    booking_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP, 
+    travel_date DATE NOT NULL,
+    num_people INT NOT NULL, 
+    total_price DECIMAL(10, 2) NOT NULL, 
+    status ENUM('confirmed', 'pending', 'canceled') DEFAULT 'pending', 
+    FOREIGN KEY (uid) REFERENCES reg1(uid), 
+    FOREIGN KEY (pid) REFERENCES package(pid) 
+);
+
+
+
+CREATE TABLE payments (
+    p_id INT AUTO_INCREMENT PRIMARY KEY,
+    booking_id INT NOT NULL,
+    uid INT NOT NULL,
+    amount DECIMAL(10,2) NOT NULL CHECK (amount > 0), -- Ensuring positive amounts
+    p_status ENUM('SUCCESS', 'FAILED', 'PENDING') DEFAULT 'PENDING',
+    p_method ENUM('CARD', 'NET BANKING', 'UPI', 'WALLET') NOT NULL,
+    transaction_id VARCHAR(50) UNIQUE, -- To store a reference ID for the transaction
+    p_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (booking_id) REFERENCES bookings(booking_id) ON DELETE CASCADE,
+    FOREIGN KEY (uid) REFERENCES reg1(uid) ON DELETE CASCADE
+);
+
+****wishlist****
+
+CREATE TABLE wishlist (
+    w_id INT AUTO_INCREMENT PRIMARY KEY,
+    uid INT,           
+    pid INT,        
+    added_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (uid) REFERENCES reg1(uid) ON DELETE CASCADE,
+    FOREIGN KEY (pid) REFERENCES package(pid) ON DELETE CASCADE
+);
+
+CREATE TABLE hotel (
+    hid INT AUTO_INCREMENT PRIMARY KEY,
+    pid INT, 
+    hname VARCHAR(255) NOT NULL,
+    location VARCHAR(255) NOT NULL,
+    amenities VARCHAR(500),
+    star_rating INT CHECK (star_rating BETWEEN 1 AND 5),
+    price DECIMAL(10, 2) NOT NULL, 
+    contact_number VARCHAR(30) NOT NULL,
+    FOREIGN KEY (pid) REFERENCES package(pid)
+);
+
+CREATE TABLE contact (
+    con_id INT AUTO_INCREMENT PRIMARY KEY,
+    uid INT,               -- User ID
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) NOT NULL,
+    message TEXT NOT NULL,
+    contact_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (uid) REFERENCES reg1(uid) ON DELETE CASCADE
+);
+
+
+CREATE TABLE feedback (
+    fid INT AUTO_INCREMENT PRIMARY KEY,
+    uid INT,              
+    pid INT,              
+    hid INT,         
+    rating INT CHECK (rating BETWEEN 1 AND 5), 
+    comment TEXT,        
+    feedback_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (uid) REFERENCES reg1(uid) ON DELETE CASCADE,
+    FOREIGN KEY (pid) REFERENCES package(pid),
+    FOREIGN KEY (hid) REFERENCES hotel(hid)
+);

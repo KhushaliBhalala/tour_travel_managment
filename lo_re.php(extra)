@@ -1,0 +1,126 @@
+
+<?php
+
+include("conn.php"); // Ensure this is included for database operations
+
+session_start();
+
+
+   
+   // for login
+                if(isset($_POST['login']))
+                {
+                    $e_u=$_POST['e_u'];
+                    $p1=$_POST['p1'];
+   
+                $query="SELECT * FROM `reg1` WHERE `e1`= '$e_u' OR `u1` = '$e_u'";
+                $result=mysqli_query($con,$query);
+
+                    if($result)
+                    {
+                        if(mysqli_num_rows($result)==1){
+                            $result_fetch=mysqli_fetch_assoc($result);
+                            // if(password_verify($_POST['p1'],$result_fetch['p1']))
+                            if( $result_fetch['p1']==$p1)
+                            {
+                                $_SESSION['logged_in']=true;
+                                $_SESSION['u1']=$result_fetch['u1'];
+                                header("Location: ind.php");
+                            // header("Location: page1.php");
+
+                            }else{
+                                echo" 
+                                    <script>alert('Incorrect Password');
+                                    window.location.href='ind.php';
+                                    </script>
+                                    ";
+                            }
+
+
+                        }else{
+                            echo" 
+                            <script>alert('E-mail or Username Not Registered ');
+                            window.location.href='ind.php';
+                            </script>
+                            ";
+                        }
+                    }
+                    else{
+                        echo" 
+                        <script>alert('can not run quary');
+                        window.location.href='ind.php';
+                        </script>
+                        ";
+                    }
+
+            }
+
+
+                    if(isset($_POST['reg']))//for registration
+                    {
+                        $u1=$_POST['u1'];
+                        $e1=$_POST['e1'];
+                        $user_exist_query = "SELECT * FROM `reg1` WHERE `u1` = '$u1' OR `e1` = '$e1'"; 
+                        $result=mysqli_query($con,$user_exist_query);
+
+                        if($result)
+                        {              
+                                    if(mysqli_num_rows($result)>0){//username & email alreay exist && username or email match-one or more username,pass
+                                    $result_fetch=mysqli_fetch_assoc($result);
+                                        
+                                            if($result_fetch['u1']==$_POST['u1']){   //error already use username
+                                                    echo" <script>
+                                                        alert(' $result_fetch[u1]-username already taken,please take another usename !!it can be unique');
+                                                        window.location.href='ind.php';
+                                                    </script>
+                                                    ";
+                                            }
+                                            
+                                            else{
+                                                    echo" <script>
+                                                    alert(' $result_fetch[e1]-email already taken,please take another E-mail!!!!');
+                                                    window.location.href='ind.php';
+                                                    </script>
+                                                    ";
+                                            }
+                                    }
+                                    else{
+            // /                                $p1=password_hash($_POST['p1'],PASSWORD_BCRYPT);
+                                            
+                                                $u1=$_POST['u1'];
+                                                $p1=$_POST['p1'];
+                                                $r1=$_POST['r1'];
+                                                $e1=$_POST['e1'];
+                                                $c1=$_POST['c1'];
+                                                $sql="insert into reg1 values('$u1','$p1','$r1','$e1','$c1')";
+                                                if(mysqli_query($con,$sql)){
+                                                    echo" <script>
+                                                    alert('Regstration successfully');
+                                                    window.location.href='ind.php';
+                                                    </script>
+                                                    ";
+                
+                
+                                                }
+                                            
+                                            else{
+                                            //  can not run
+                                                echo" <script>
+                                                alert('can not run quary');
+                                                window.location.href='ind.php';
+                                                </script>
+                                                ";
+                                            }
+
+                                    }
+                                }
+                        else{
+                            echo" 
+                            <script>alert('can not run quary');
+                            window.location.href='ind.php';
+                            </script>
+                            ";
+                        }
+                    }
+                    
+?>

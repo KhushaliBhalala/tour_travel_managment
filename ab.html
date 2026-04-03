@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.2.0/css/all.min.css" />
+</head>
+<style>
+    *{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+   
+    font-family: poppins;
+}
+
+         /* .section{
+           width:100%;  
+          min-height: 100vh;   
+        background-color: #ddd; 
+       
+    }  */
+    .con {
+        width: 80%;
+        display:block;
+        margin: auto;
+        padding-top:100px;
+    }
+    .con-section{
+        float: right;
+        width:55%
+    }
+    .img1{
+        float:left;
+        width:40%;
+
+    }
+    .img1 img{
+        width:100%;
+        height: auto;
+    }
+    .con-section .title{
+        text-transform: uppercase;
+        font-size: 28px;
+    }
+    .con-section .content{
+    
+        background-color:lightgoldenrodyellow; 
+       
+    }
+    .con-section .content h3{
+        margin-top: 20px;
+        color: #5d5d5d;
+    }
+
+    .con-section .content p{
+        margin-top: 10px;
+        color: #5d5d5d;
+        font-size: 18px;
+    }
+    .con-section  .content .btn{
+        margin-top: 30px;
+
+
+    }
+    .con-section .content .btn a:hover{
+        background-color: aqua;
+        color: #fff;
+    }
+    .con-section .soc{
+        margin-top: 40px 40px;
+    }
+
+    .con-section .soc i{
+        color: #a52a2a;
+        font-size: 30px;
+        padding: 0px 10px;
+    }
+    .con-section .soc i:hover{
+        color: #3d3d3d;
+        
+    }
+     @media screen and (max-width:768px) {
+        .con {
+        width: 80%;
+        display:block;
+        margin: auto;
+        padding-top:50px;
+     }
+        .con-section{
+            float:none;
+            width:100%;
+            display:block;
+             margin: auto;
+        }
+        .img1{
+            float:none;
+            width:100%;
+            display:block;
+             margin: auto;
+
+         }
+         .con-section .title{
+        text-align: center;
+        font-size: 19px;
+    }
+    .con-section .content .btn a{
+        padding: 9px 30px;
+    }
+    .con-section .soc {
+        text-align: center;
+    }
+    }
+  
+
+
+</style>
+<body>
+<div class="section">
+    <div class="con">
+        <div class="con-section">
+           
+            <div class="title"><h1>about us</h1></div>
+           
+            <div class="content">
+                <h3>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque euismod velit id augue cursus, nec aliquet urna aliquet.
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Quisque euismod velit id augue cursus, nec aliquet urna aliquet.</h3>
+                    <div class="btn">
+                        <a href="" >Read more</a>
+                    </div>
+            </div>
+                    <div class="soc">
+                        <a href=""><i class="fa-brands fa-youtube"></i></a>
+                        <a href=""><i class="fa-solid fa-plane"></i></a>
+                        <a href=""><i class="fa-solid fa-hotel"></i></a>
+                        <a href=""><i class="fa-solid fa-train"></i></a>
+                    </div>
+        </div>
+        <div class="img1"> <img src="about.png" ></div>
+    </div>
+</div>
+</body>
+</html>
